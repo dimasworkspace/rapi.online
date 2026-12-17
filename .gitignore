@@ -1,0 +1,16 @@
+# Local credentials and runtime data
+/api/config.php
+/local/config.local.php
+/local/data/
+/local/outbox/
+*.sqlite
+*.sqlite3
+
+# Local tooling and generated files
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+/ui-ux-pro-max-skill-main.zip
+.DS_Store
+Thumbs.db

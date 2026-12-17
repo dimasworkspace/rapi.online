@@ -1,0 +1,18 @@
+# Rapi API: hanya index.php yang boleh dibuka dari web.
+# Menutup akses ke config.php, config.example.php, schema.sql, dan file lain di folder ini.
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_authz_core.c>
+    Require all denied
+    <Files "index.php">
+        Require all granted
+    </Files>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+    <Files "index.php">
+        Allow from all
+    </Files>
+</IfModule>
