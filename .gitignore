@@ -6,6 +6,14 @@
 *.sqlite
 *.sqlite3
 
+# Local runtime for the rapi-fixed copy
+/rapi-fixed/api/config.php
+/rapi-fixed/local/config.local.php
+/rapi-fixed/local/data/
+/rapi-fixed/local/outbox/
+/rapi-fixed/local/.cache/
+/rapi-fixed-hostinger.zip
+
 # Local tooling and generated files
 /.venv/
 /venv/

@@ -1,0 +1,17 @@
+{
+  "name": "Rapi - Catatan Cashflow",
+  "short_name": "Rapi",
+  "start_url": "./rapi-v28.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F5F9",
+  "theme_color": "#F3F5F9",
+  "icons": [
+    {
+      "src": "./rapi-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

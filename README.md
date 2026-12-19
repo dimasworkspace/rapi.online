@@ -1,25 +1,18 @@
 # Rapi
 
-Rapi is an Indonesian-language personal and small-business finance tracker. The web app is `rapi-v28.html`; its PHP API stores account data and supports synchronization between devices.
+Rapi is an Indonesian-language personal and small-business finance tracker. The current Supabase-backed app is in [`rapi-fixed/`](rapi-fixed/).
 
 ## Run locally
 
-Requirements: PHP 8.1+ with PDO SQLite enabled.
+Configure the Supabase project in `rapi-fixed/supabase-config.js`, apply the migration in `rapi-fixed/supabase/migrations/`, then run:
 
-- Windows: run `start-lokal.bat`.
-- macOS/Linux: run `./start-lokal.sh`.
+- Windows: `rapi-fixed/start-lokal.bat`
+- macOS/Linux: `cd rapi-fixed && ./start-lokal.sh`
 
-The local server stores test data under `local/data/`. Password-recovery links are written to `local/outbox/` instead of being emailed.
-
-See [TEST_LOKAL.md](TEST_LOKAL.md) for local setup and test instructions.
+See [`rapi-fixed/TEST_LOKAL.md`](rapi-fixed/TEST_LOKAL.md) for local setup and testing.
 
 ## Deploy
 
-For Hostinger deployment, database setup, and security-sensitive configuration, follow [HOSTINGER_SETUP.md](HOSTINGER_SETUP.md). Do not commit `api/config.php`, `local/config.local.php`, or any real database files.
+Deploy the static bundle from [`rapi-fixed/`](rapi-fixed/) to Hostinger. Follow [`rapi-fixed/HOSTINGER_SETUP.md`](rapi-fixed/HOSTINGER_SETUP.md) for Supabase Auth redirects, RLS migration, and production checks. The production ZIP is `rapi-fixed-hostinger.zip`.
 
-## Project layout
-
-- `rapi-v28.html`, `manifest.webmanifest`, `rapi-icon.svg`, `sw.js` - web app and PWA assets
-- `api/` - production PHP API and MySQL schema
-- `local/` - local SQLite adapter and runtime-only data
-- `tests/` - API and browser regression tests
+The legacy PHP/MySQL implementation and its SQLite test adapter remain in the repository-root `api/` and `local/` folders; they are not included in the Supabase deployment bundle.
