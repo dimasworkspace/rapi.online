@@ -1,25 +1,15 @@
 # Rapi
 
-Rapi is an Indonesian-language personal and small-business finance tracker. The web app is `rapi-v28.html`; its PHP API stores account data and supports synchronization between devices.
+Rapi is an Indonesian-language personal and small-business finance tracker. The production web app is a static page backed by Supabase Auth and Postgres.
 
-## Run locally
+## Production on Vercel
 
-Requirements: PHP 8.1+ with PDO SQLite enabled.
+Vercel serves `rapi-v28.html` at the site root via `vercel.json`. Login and cross-device state sync use `supabase-client.js` and the public client configuration in `supabase-config.js`. Apply `supabase/migrations/20261219000000_app_states.sql` to the Supabase project when setting up a new environment.
 
-- Windows: run `start-lokal.bat`.
-- macOS/Linux: run `./start-lokal.sh`.
+Vercel does not execute this repository's legacy PHP backend. `.vercelignore` excludes `api/` and `local/` from deployments so PHP source files are not served as static files.
 
-The local server stores test data under `local/data/`. Password-recovery links are written to `local/outbox/` instead of being emailed.
+The Supabase publishable key is intended for browser use. Never put a Supabase service-role key or other secret in client-side files.
 
-See [TEST_LOKAL.md](TEST_LOKAL.md) for local setup and test instructions.
+## Legacy PHP/MySQL
 
-## Deploy
-
-For Hostinger deployment, database setup, and security-sensitive configuration, follow [HOSTINGER_SETUP.md](HOSTINGER_SETUP.md). Do not commit `api/config.php`, `local/config.local.php`, or any real database files.
-
-## Project layout
-
-- `rapi-v28.html`, `manifest.webmanifest`, `rapi-icon.svg`, `sw.js` - web app and PWA assets
-- `api/` - production PHP API and MySQL schema
-- `local/` - local SQLite adapter and runtime-only data
-- `tests/` - API and browser regression tests
+The PHP API and local SQLite adapter remain for the legacy Hostinger/local setup. See [HOSTINGER_SETUP.md](HOSTINGER_SETUP.md) and [TEST_LOKAL.md](TEST_LOKAL.md) for those instructions.
