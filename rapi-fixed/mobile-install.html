@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f9">
+  <title>Pasang Rapi di ponsel</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#14213d;background:#f3f5f9}
+    *{box-sizing:border-box}
+    body{min-height:100vh;margin:0;display:grid;place-items:center;padding:24px}
+    main{width:min(100%,440px);padding:32px;border:1px solid #e1e6f0;border-radius:28px;background:#fff;box-shadow:0 24px 70px #14213d12}
+    .brand{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#3156e0}
+    h1{margin:12px 0 8px;font-size:28px;letter-spacing:-.04em}
+    p{color:#65718a;line-height:1.55}
+    .actions{display:grid;gap:12px;margin:24px 0}
+    a{display:block;padding:14px 18px;border-radius:14px;text-align:center;text-decoration:none;font-weight:750}
+    .primary{background:#3156e0;color:#fff}
+    .secondary{border:1px solid #dfe5f0;color:#14213d}
+    .notice{padding:14px;border-radius:14px;background:#f3f5f9;color:#65718a;font-size:13px}
+    .status{min-height:20px;font-size:13px}
+    [hidden]{display:none!important}
+  </style>
+  <script src="./mobile-distribution.js"></script>
+</head>
+<body>
+  <main>
+    <div class="brand">Rapi · catatan keuangan</div>
+    <h1>Rapi di ponselmu</h1>
+    <p id="intro">Pasang aplikasi beta Rapi. Akun dan catatan tetap tersambung dengan Rapi di web.</p>
+    <div class="actions">
+      <a id="install" class="primary" hidden></a>
+      <a id="open" class="secondary" hidden>Buka aplikasi Rapi</a>
+      <a id="web" class="secondary" href="./rapi-v28.html">Lanjutkan di web</a>
+    </div>
+    <p id="status" class="status" role="status"></p>
+    <p class="notice">Jika aplikasi belum terpasang, unduh beta terlebih dahulu. Setelah terpasang, kembali ke halaman ini dan pilih “Buka aplikasi Rapi”. Kode masuk hanya berlaku sekali selama lima menit.</p>
+  </main>
+  <script>
+    (function () {
+      var config = window.RAPI_MOBILE_DISTRIBUTION || {};
+      var params = new URLSearchParams(location.hash.slice(1));
+      var code = params.get("handoff") || "";
+      var android = /android/i.test(navigator.userAgent);
+      var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      var installUrl = android ? config.androidDownloadUrl : ios ? config.iosTestFlightUrl : "";
+      var install = document.getElementById("install");
+      var open = document.getElementById("open");
+      var status = document.getElementById("status");
+      var intro = document.getElementById("intro");
+      var invalidInstallUrl = false;
+
+      if (code && /^[A-Za-z0-9_-]{43}$/.test(code)) {
+        var appLink = new URL("./mobile-launch.html", config.webUrl || location.href);
+        appLink.hash = "handoff=" + encodeURIComponent(code);
+        open.href = appLink.href;
+        open.hidden = false;
+      }
+
+      try {
+        installUrl = installUrl ? new URL(installUrl, location.href).href : "";
+      } catch (error) {
+        if (!(error instanceof TypeError)) throw error;
+        installUrl = "";
+        invalidInstallUrl = true;
+      }
+      if (installUrl && new URL(installUrl).protocol !== "https:") {
+        installUrl = "";
+        invalidInstallUrl = true;
+      }
+
+      if (installUrl) {
+        install.href = installUrl;
+        install.target = "_blank";
+        install.rel = "noopener noreferrer";
+        install.textContent = android ? "Unduh APK beta Android" : "Pasang melalui TestFlight";
+        install.hidden = false;
+      } else {
+        status.textContent = invalidInstallUrl
+          ? "Tautan beta tidak valid. Hubungi administrator Rapi."
+          : android
+          ? "Unduhan APK beta Android belum tersedia."
+          : ios
+            ? "Undangan TestFlight belum tersedia."
+            : "Buka tautan ini dari ponsel untuk melihat pilihan beta.";
+      }
+
+      if (code && !/^[A-Za-z0-9_-]{43}$/.test(code)) {
+        intro.textContent = "Kode masuk tidak valid. Buat kode baru dari Rapi di web.";
+        open.hidden = true;
+      }
+    })();
+  </script>
+</body>
+</html>

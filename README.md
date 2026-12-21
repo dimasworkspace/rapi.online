@@ -16,3 +16,7 @@ See [`rapi-fixed/TEST_LOKAL.md`](rapi-fixed/TEST_LOKAL.md) for local setup and t
 Deploy the static bundle from [`rapi-fixed/`](rapi-fixed/) to Hostinger. Follow [`rapi-fixed/HOSTINGER_SETUP.md`](rapi-fixed/HOSTINGER_SETUP.md) for Supabase Auth redirects, RLS migration, and production checks. The production ZIP is `rapi-fixed-hostinger.zip`.
 
 The legacy PHP/MySQL implementation and its SQLite test adapter remain in the repository-root `api/` and `local/` folders; they are not included in the Supabase deployment bundle.
+
+## Mobile beta
+
+The Android/iOS Capacitor wrapper, beta install page, and one-time QR sign-in handoff are in [`mobile/`](mobile/). See [`mobile/README.md`](mobile/README.md) for build and distribution requirements. Store/TestFlight download links and production Supabase deployment are not configured yet.

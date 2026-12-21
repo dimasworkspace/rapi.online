@@ -1,0 +1,6 @@
+api/
+local/
+supabase/
+tests/
+*.md
+start-lokal.*
